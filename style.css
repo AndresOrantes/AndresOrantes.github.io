@@ -105,12 +105,13 @@ ul {
    LAYOUT CONTAINERS & SECTION CHROME
    ========================================================================== */
 .section {
-    padding: 6rem 1.5rem;
+    padding: 6.5rem 1.5rem 3rem;
     position: relative;
+    overflow-x: clip;
 }
 
 .section--contact {
-    padding: 5.5rem 1.5rem 6rem;
+    padding: 6.5rem 1.5rem 6rem;
 }
 
 .container {
@@ -127,6 +128,57 @@ ul {
     max-width: 768px;
 }
 
+/* Variation 3A: Skewed Cyan Anchor + Solid Faint Watermark */
+.chapter-rule {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.28);
+    margin-bottom: 2.5rem;
+}
+
+.chapter-rule::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    width: 84px;
+    height: 5px;
+    background: var(--accent);
+    transform: skewX(-24deg);
+}
+
+.chapter-header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+.chapter-header--compact {
+    margin-bottom: 1.75rem;
+}
+
+.chapter-watermark {
+    position: absolute;
+    top: -1.35rem;
+    left: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 8.8vw, 6.4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
 .section-heading {
     display: inline-flex;
     align-items: center;
@@ -141,6 +193,12 @@ ul {
     margin-bottom: 3rem;
 }
 
+.chapter-header .section-heading {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+}
+
 .section-heading-slash {
     display: inline-block;
     width: 6px;
@@ -148,19 +206,6 @@ ul {
     background: var(--accent);
     transform: skewX(-18deg);
     flex-shrink: 0;
-}
-
-.section-divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.14) 18%,
-        rgba(255, 255, 255, 0.24) 50%,
-        rgba(255, 255, 255, 0.14) 82%,
-        transparent 100%
-    );
 }
 
 .section-more-wrap {
@@ -837,6 +882,12 @@ ul {
     margin-top: 0.2rem;
 }
 
+.currently-subtitle + .currently-title {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 /* ==========================================================================
    SECTION 3: EXPERIENCE (Hybrid E + F + G)
    ========================================================================== */
@@ -1293,20 +1344,9 @@ ul {
 /* ==========================================================================
    SECTION 6: CONTINUING EDUCATION (Concept C Wireframe + Filters + See More)
    ========================================================================== */
-.cert-header-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.cert-header-bar .section-heading {
-    margin-bottom: 0;
-}
-
 .filter-bar {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
@@ -1613,6 +1653,8 @@ ul {
    SECTION 7: CONTACT & FOOTER
    ========================================================================== */
 .contact-panel {
+    max-width: 768px;
+    margin: 1.5rem auto 0;
     padding: 3rem 2.25rem;
     text-align: center;
     background: linear-gradient(180deg, rgba(16, 18, 52, 0.72) 0%, rgba(8, 16, 46, 0.84) 100%);
@@ -2015,7 +2057,16 @@ ul {
 
 @media (max-width: 860px) {
     .section {
-        padding: 4.5rem 1.25rem;
+        padding: 4.75rem 1.25rem 2.25rem;
+    }
+    .section--contact {
+        padding: 4.75rem 1.25rem 4.5rem;
+    }
+    .chapter-rule {
+        margin-bottom: 2rem;
+    }
+    .chapter-header {
+        margin-bottom: 2.25rem;
     }
     .about-layout {
         flex-direction: column;
@@ -2064,6 +2115,10 @@ ul {
 @media (max-width: 640px) {
     .header-github {
         display: none;
+    }
+    .chapter-watermark {
+        top: -0.85rem;
+        font-size: clamp(2.4rem, 11vw, 3.4rem);
     }
     .currently-grid,
     .projects-grid,
