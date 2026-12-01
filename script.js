@@ -249,17 +249,18 @@
             cell._skills = skills;
             skills.forEach((sk) => allSkillsSet.add(sk));
 
-            // Wire inline "+ N Courses" toggle if present
+            // Wire inline "+ N Courses/Workshops" toggle if present
             const toggleBtn = cell.querySelector('.wire-toggle');
             const courseLinks = cell.querySelectorAll('.wire-course-list li');
             if (toggleBtn && courseLinks.length > 0) {
-                toggleBtn.textContent = `+ ${courseLinks.length} Courses`;
+                const itemLabel = toggleBtn.dataset.label || 'Courses';
+                toggleBtn.textContent = `+ ${courseLinks.length} ${itemLabel}`;
                 toggleBtn.addEventListener('click', () => {
                     const isOpen = cell.classList.toggle('is-open');
                     toggleBtn.setAttribute('aria-expanded', String(isOpen));
                     toggleBtn.textContent = isOpen
-                        ? '− Hide Courses'
-                        : `+ ${courseLinks.length} Courses`;
+                        ? `− Hide ${itemLabel}`
+                        : `+ ${courseLinks.length} ${itemLabel}`;
                 });
             }
         });
@@ -296,9 +297,9 @@
 
             const typeDefs = [
                 { key: 'all', label: `All (${counts.all})` },
+                { key: 'cert', label: `Certifications (${counts.cert})` },
                 { key: 'track', label: `Tracks (${counts.track})` },
-                { key: 'course', label: `Courses (${counts.course})` },
-                { key: 'cert', label: `Certifications (${counts.cert})` }
+                { key: 'course', label: `Courses (${counts.course})` }
             ];
 
             certTypeFiltersEl.innerHTML = '';
