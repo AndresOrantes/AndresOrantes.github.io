@@ -7,9 +7,9 @@
     <title>Andrés Orantes | Data Scientist &amp; ML Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
             <nav class="desktop-nav" aria-label="Primary Navigation">
                 <ul class="nav-links">
                     <li><a href="#about" class="nav-item" data-nav="about">About</a></li>
+                    <li><a href="#skills" class="nav-item" data-nav="skills">Skills</a></li>
                     <li><a href="#experience" class="nav-item" data-nav="experience">Experience</a></li>
                     <li><a href="#projects" class="nav-item" data-nav="projects">Projects</a></li>
                     <li><a href="#education" class="nav-item" data-nav="education">Education</a></li>
@@ -51,6 +52,7 @@
         <nav class="mobile-nav-list">
             <a href="#home" class="mobile-nav-link">Home</a>
             <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
             <a href="#experience" class="mobile-nav-link">Experience</a>
             <a href="#projects" class="mobile-nav-link">Projects</a>
             <a href="#education" class="mobile-nav-link">Education</a>
@@ -66,10 +68,8 @@
              SECTION 1: HERO
              ========================================================= -->
         <section id="home" class="hero">
-            <div class="hero-plane hero-plane--left" aria-hidden="true"></div>
-            <div class="hero-plane hero-plane--right" aria-hidden="true"></div>
-            <div class="hero-slash hero-slash--upper" aria-hidden="true"></div>
-            <div class="hero-slash hero-slash--lower" aria-hidden="true"></div>
+            <div class="hero-radial" aria-hidden="true"></div>
+            <svg id="heroDialSvg" class="hero-dial-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
             <div class="hero-inner">
                 <p class="hero-kicker">Hi, I'm</p>
@@ -81,12 +81,17 @@
                     </p>
                 </div>
 
+                <p class="hero-location">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Monterrey, Nuevo León
+                </p>
+
                 <p class="hero-description">
                     Specializing in <strong>Data Science</strong>, <strong>Data Engineering</strong>, <strong>Machine Learning</strong>, and <strong>Applied AI</strong>. Focused on expanding my technical learning and architecting modern data solutions.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="documentos/JAOG_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="btn">
+                    <a href="documentos/cv/JAOG_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="btn">
                         <i class="fa-solid fa-download" aria-hidden="true"></i>
                         Download CV
                     </a>
@@ -182,7 +187,207 @@
         </section>
 
         <!-- =========================================================
-             SECTION 3: EXPERIENCE (Hybrid E + F + G)
+             SECTION 3: SKILLS & LANGUAGES (Open Ghost Field + Sub-Focus Color Key + Level Filter)
+             ========================================================= -->
+        <section id="skills" class="section section--skills">
+            <div class="container">
+                <div class="chapter-rule" aria-hidden="true"></div>
+                <div class="chapter-header chapter-header--compact">
+                    <span class="chapter-watermark" aria-hidden="true">Skills</span>
+                    <h2 class="section-heading">
+                        <span class="section-heading-slash" aria-hidden="true"></span>
+                        Skills &amp; Languages
+                    </h2>
+
+                    <div id="skillsFilterBar" class="filter-bar" role="tablist" aria-label="Filter skills by category">
+                        <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+                        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="software">Software &amp; Stack</button>
+                        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="bi">BI &amp; Automation</button>
+                        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="hard">Hard Skills</button>
+                        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="soft">Soft Skills</button>
+                    </div>
+                </div>
+
+                <!-- Languages Strip -->
+                <div class="skills-meta-bar">
+                    <div class="skills-lang-group">
+                        <span class="skills-lang-label">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            Languages
+                        </span>
+                        <div class="skills-lang-items">
+                            <span class="skills-lang-item">
+                                <strong>Spanish</strong>
+                                <span class="skills-lang-badge skills-lang-badge--native">Native</span>
+                            </span>
+                            <span class="skills-lang-sep" aria-hidden="true">/</span>
+                            <span class="skills-lang-item">
+                                <strong>English</strong>
+                                <span class="skills-lang-badge skills-lang-badge--b2">CEFR B2 &middot; Upper Intermediate</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Sub-Focus Color Key & Proficiency Level Filter Bar -->
+                <div class="skills-keys-bar">
+                    <div id="skillsFocusLegend" class="skills-key-group" role="group" aria-label="Filter by technical sub-focus">
+                        <span class="skills-key-label">Focus:</span>
+                        <button type="button" class="skills-legend-item" data-skill-focus-filter="programming" aria-pressed="false">
+                            <span class="skills-dot skills-dot--programming" aria-hidden="true"></span>
+                            Programming
+                        </button>
+                        <button type="button" class="skills-legend-item" data-skill-focus-filter="data-eng" aria-pressed="false">
+                            <span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>
+                            Data Eng &amp; Cloud
+                        </button>
+                        <button type="button" class="skills-legend-item" data-skill-focus-filter="ml-ai" aria-pressed="false">
+                            <span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>
+                            ML &amp; AI
+                        </button>
+                        <button type="button" class="skills-legend-item" data-skill-focus-filter="bi-soft" aria-pressed="false">
+                            <span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>
+                            BI &amp; Soft
+                        </button>
+                    </div>
+
+                    <div id="skillsLevelLegend" class="skills-key-group" role="group" aria-label="Filter by proficiency level">
+                        <span class="skills-key-label">Level:</span>
+                        <button type="button" class="skills-legend-item" data-skill-level-filter="core" aria-pressed="false">
+                            <span class="skill-pips skill-pips--core" aria-hidden="true"><i></i><i></i><i></i></span>
+                            Core
+                        </button>
+                        <button type="button" class="skills-legend-item" data-skill-level-filter="proficient" aria-pressed="false">
+                            <span class="skill-pips skill-pips--proficient" aria-hidden="true"><i></i><i></i><i></i></span>
+                            Proficient
+                        </button>
+                        <button type="button" class="skills-legend-item" data-skill-level-filter="familiar" aria-pressed="false">
+                            <span class="skill-pips skill-pips--familiar" aria-hidden="true"><i></i><i></i><i></i></span>
+                            Familiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Open Ghost Field (Single Left Cyan Rail, Color = Technical Sub-Focus, Pips = Level) -->
+                <div id="skillsGhostField" class="skills-ghost-field" role="tabpanel">
+                    <div class="skills-ghost-pool">
+                        <!-- Software & Stack — Programming (Cyan) -->
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="core" data-featured="true" title="Programming &middot; Core"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Python<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="core" data-featured="true" title="Programming &middot; Core"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>SQL<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" data-featured="true" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>R<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>VBA<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Pytest<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Pydantic<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Regex<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>uv<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="programming" data-skill-level="familiar" title="Programming &middot; Familiar"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Shell<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <!-- Software & Stack — Data Eng & Cloud (Sky) -->
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="core" data-featured="true" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Apache Airflow<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="core" data-featured="true" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>AWS (Lambda, S3, Glue)<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="core" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Dremio<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="core" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Git<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="proficient" data-featured="true" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Snowflake<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>PySpark<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Docker<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Docker Compose<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Podman<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Locust<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Azure<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>DataHub<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Vector DB<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <!-- Software & Stack — ML & AI (Indigo) -->
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="core" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Pandas<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="core" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>NumPy<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="core" data-featured="true" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Scikit-Learn<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" data-featured="true" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>PyTorch<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>MLflow<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Prophet<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>FastAPI<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>DeepChecks<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Evidently<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>OpenCV<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Keras<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>MLlib<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Kedro<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Hugging Face<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="software" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>ydata-profiling<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <!-- BI & Automation -->
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="core" data-featured="true" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Excel<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="core" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Matplotlib<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="proficient" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Seaborn<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="proficient" data-featured="true" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Power BI<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="proficient" data-featured="true" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Tableau<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="proficient" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Looker Studio<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="proficient" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Streamlit<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="familiar" title="BI &amp; Soft &middot; Familiar"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Power Automate<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="bi" data-skill-focus="bi-soft" data-skill-level="familiar" title="BI &amp; Soft &middot; Familiar"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>SAP<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <!-- Hard Skills -->
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="programming" data-skill-level="core" title="Programming &middot; Core"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Scripting<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>OOP<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Software Engineering<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="programming" data-skill-level="proficient" title="Programming &middot; Proficient"><span class="skills-dot skills-dot--programming" aria-hidden="true"></span>Algorithms<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="core" data-featured="true" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Data Engineering<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="core" data-featured="true" title="Data Eng &amp; Cloud &middot; Core"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>ETL<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>MLOps<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="proficient" title="Data Eng &amp; Cloud &middot; Proficient"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>Cloud Computing<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>DevOps<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="data-eng" data-skill-level="familiar" title="Data Eng &amp; Cloud &middot; Familiar"><span class="skills-dot skills-dot--data-eng" aria-hidden="true"></span>FinOps<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="core" data-featured="true" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Data Science<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="core" data-featured="true" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Machine Learning<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="core" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Applied Mathematics<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="core" title="ML &amp; AI &middot; Core"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Regression<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" data-featured="true" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Deep Learning<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Neural Networks<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Statistical Analysis<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Multivariate Statistics<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>NLP<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Text Classification<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Computer Vision<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Generative AI<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>LLMs<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>RAG<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Time-Series Forecasting<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Recommender Systems<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>TDA &amp; Topology<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="proficient" title="ML &amp; AI &middot; Proficient"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>A/B Testing<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="ml-ai" data-skill-level="familiar" title="ML &amp; AI &middot; Familiar"><span class="skills-dot skills-dot--ml-ai" aria-hidden="true"></span>Signal Processing<span class="skill-pips skill-pips--familiar" aria-label="Familiar"><i></i><i></i><i></i></span></span>
+
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="bi-soft" data-skill-level="core" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Data Analysis<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="bi-soft" data-skill-level="core" data-featured="true" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Data Visualization<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="hard" data-skill-focus="bi-soft" data-skill-level="core" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>EDA<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+
+                        <!-- Soft Skills -->
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="core" data-featured="true" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Teamwork<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="core" data-featured="true" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Problem Solving<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="core" data-featured="true" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Critical Thinking<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="core" title="BI &amp; Soft &middot; Core"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Attention to Detail<span class="skill-pips skill-pips--core" aria-label="Core"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="proficient" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Communication<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                        <span class="ghost-chip" data-skill-cat="soft" data-skill-focus="bi-soft" data-skill-level="proficient" title="BI &amp; Soft &middot; Proficient"><span class="skills-dot skills-dot--bi-soft" aria-hidden="true"></span>Adaptability<span class="skill-pips skill-pips--proficient" aria-label="Proficient"><i></i><i></i><i></i></span></span>
+                    </div>
+
+                    <div id="skillsEmpty" class="skills-empty" hidden>
+                        <p>No skills match that filter combination.</p>
+                        <button id="resetSkillsFiltersBtn" type="button" class="btn btn--compact">Reset Filters</button>
+                    </div>
+                </div>
+
+                <div id="skillsMoreWrap" class="section-more-wrap section-more-wrap--compact">
+                    <button id="seeMoreSkillsBtn" type="button" class="btn btn--secondary">
+                        <span id="seeMoreSkillsLabel">Show More Skills</span>
+                        <i id="seeMoreSkillsChevron" class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: EXPERIENCE (Hybrid E + F + G)
              ========================================================= -->
         <section id="experience" class="section">
             <div class="container">
@@ -221,6 +426,7 @@
                                     <li>Optimize data extraction and transformation workflows.</li>
                                     <li>Migrated SQL queries to Python to run them on AWS Lambda, improving efficiency and maintainability.</li>
                                     <li>Tuning Machine Learning regression model, Prophet, to generate better demand forecasts.</li>
+                                    <li>Write technical documentation covering the code and logic of AWS Glue jobs to facilitate understanding and support.</li>
                                 </ul>
                             </div>
 
@@ -232,6 +438,7 @@
                                     <span class="tech-chip">Apache Airflow</span>
                                     <span class="tech-chip">AWS Lambda</span>
                                     <span class="tech-chip">AWS S3</span>
+                                    <span class="tech-chip">AWS Glue</span>
                                     <span class="tech-chip">Dremio</span>
                                     <span class="tech-chip">DataHub</span>
                                     <span class="tech-chip">Pandas</span>
@@ -337,9 +544,82 @@
                         </div>
                     </article>
 
-                    <!-- PROJECT 2: Spotify Track Predictor -->
+                    <!-- PROJECT 2: Hotel Occupancy ML (NDA) -->
                     <article
                         class="project-card"
+                        tabindex="0"
+                        role="button"
+                        data-title="Hotel Occupancy Predictor (TCA Software Solutions)"
+                        data-category="Deep Learning &middot; Azure"
+                        data-status="NDA"
+                        data-icon="fa-solid fa-hotel"
+                        data-private="true"
+                        data-stack="PyTorch,Azure,Kedro,Docker,Streamlit"
+                    >
+                        <div class="project-stage">
+                            <span class="project-category">Deep Learning &middot; Azure</span>
+                            <span class="project-status">NDA</span>
+                            <i class="fa-solid fa-hotel project-stage-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Hotel Occupancy ML</h3>
+                            <p class="project-summary">End-to-end LSTM model and Azure cloud deployment.</p>
+                            <div class="project-preview-tags">
+                                <span class="tech-chip tech-chip--subtle">PyTorch</span>
+                                <span class="tech-chip tech-chip--subtle">Azure</span>
+                                <span class="tech-chip tech-chip--subtle">Kedro</span>
+                                <span class="tech-chip tech-chip--subtle">+2</span>
+                            </div>
+                            <div class="project-footer">
+                                <span>View details</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </div>
+                        </div>
+                        <div class="project-details" hidden>
+                            <p>End-to-end mathematical engineering project to estimate hotel room occupancy. Executed comprehensive data governance and EDA (confirming time-series stationarity via Augmented Dickey-Fuller). Built a robust <strong>LSTM Recurrent Neural Network</strong> with Huber Loss and Layer Normalization using PyTorch. The workflow was automated via <strong>Kedro</strong>, containerized with <strong>Docker</strong>, and deployed as a real-time inference endpoint on <strong>Azure Container Apps</strong>.</p>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 3: Arca Continental Product Recommendations (NDA) -->
+                    <article
+                        class="project-card"
+                        tabindex="0"
+                        role="button"
+                        data-title="Product Recommendation Model (Arca Continental)"
+                        data-category="Recommender ML"
+                        data-status="NDA"
+                        data-icon="fa-solid fa-cart-shopping"
+                        data-private="true"
+                        data-stack="Python,Scikit-Learn,Pandas,Recommender Systems,Machine Learning"
+                    >
+                        <div class="project-stage">
+                            <span class="project-category">Recommender ML</span>
+                            <span class="project-status">NDA</span>
+                            <i class="fa-solid fa-cart-shopping project-stage-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Arca Continental ML</h3>
+                            <p class="project-summary">Machine Learning product recommendations based on buying history.</p>
+                            <div class="project-preview-tags">
+                                <span class="tech-chip tech-chip--subtle">Python</span>
+                                <span class="tech-chip tech-chip--subtle">Scikit-Learn</span>
+                                <span class="tech-chip tech-chip--subtle">Pandas</span>
+                                <span class="tech-chip tech-chip--subtle">+2</span>
+                            </div>
+                            <div class="project-footer">
+                                <span>View details</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </div>
+                        </div>
+                        <div class="project-details" hidden>
+                            <p>Industry project developed for <strong>Arca Continental</strong> (Nov 2024) to build a <strong>Machine Learning product recommendation model</strong> driven by customer buying history.</p>
+                            <p>Processed historical purchasing records, engineered behavioral features, and trained recommendation models to generate targeted product suggestions supporting commercial strategy.</p>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 4: Spotify Track Predictor -->
+                    <article
+                        class="project-card hidden-project"
                         tabindex="0"
                         role="button"
                         data-title="Spotify Track Popularity Predictor"
@@ -373,30 +653,29 @@
                         </div>
                     </article>
 
-                    <!-- PROJECT 3: Hotel Occupancy ML (NDA) -->
+                    <!-- PROJECT 5: Gravitational Waves Detection (TDA & ML) -->
                     <article
-                        class="project-card"
+                        class="project-card hidden-project"
                         tabindex="0"
                         role="button"
-                        data-title="Hotel Occupancy Predictor (TCA Software Solutions)"
-                        data-category="Deep Learning &middot; Azure"
-                        data-status="NDA"
-                        data-icon="fa-solid fa-hotel"
-                        data-private="true"
-                        data-stack="PyTorch,Azure,Kedro,Docker,Streamlit"
+                        data-title="Gravitational Waves Detection (TDA &amp; ML)"
+                        data-category="TDA &amp; Machine Learning"
+                        data-status=""
+                        data-icon="fa-solid fa-wave-square"
+                        data-repo="https://github.com/CastroMaster10/Detecting-Gravitional-Waves-Using-Topological-algorithms"
+                        data-stack="Python,TDA,Scikit-Learn,Signal Processing,Machine Learning"
                     >
                         <div class="project-stage">
-                            <span class="project-category">Deep Learning &middot; Azure</span>
-                            <span class="project-status">NDA</span>
-                            <i class="fa-solid fa-hotel project-stage-icon" aria-hidden="true"></i>
+                            <span class="project-category">TDA &amp; Machine Learning</span>
+                            <i class="fa-solid fa-wave-square project-stage-icon" aria-hidden="true"></i>
                         </div>
                         <div class="project-body">
-                            <h3 class="project-title">Hotel Occupancy ML</h3>
-                            <p class="project-summary">End-to-end LSTM model and Azure cloud deployment.</p>
+                            <h3 class="project-title">Gravitational Waves TDA</h3>
+                            <p class="project-summary">Gravitational wave detection using Topological Data Analysis and ML.</p>
                             <div class="project-preview-tags">
-                                <span class="tech-chip tech-chip--subtle">PyTorch</span>
-                                <span class="tech-chip tech-chip--subtle">Azure</span>
-                                <span class="tech-chip tech-chip--subtle">Kedro</span>
+                                <span class="tech-chip tech-chip--subtle">Python</span>
+                                <span class="tech-chip tech-chip--subtle">TDA</span>
+                                <span class="tech-chip tech-chip--subtle">Scikit-Learn</span>
                                 <span class="tech-chip tech-chip--subtle">+2</span>
                             </div>
                             <div class="project-footer">
@@ -405,7 +684,80 @@
                             </div>
                         </div>
                         <div class="project-details" hidden>
-                            <p>End-to-end mathematical engineering project to estimate hotel room occupancy. Executed comprehensive data governance and EDA (confirming time-series stationarity via Augmented Dickey-Fuller). Built a robust <strong>LSTM Recurrent Neural Network</strong> with Huber Loss and Layer Normalization using PyTorch. The workflow was automated via <strong>Kedro</strong>, containerized with <strong>Docker</strong>, and deployed as a real-time inference endpoint on <strong>Azure Container Apps</strong>.</p>
+                            <p>Academic project (Jun 2024) combining <strong>Topological Data Analysis (TDA)</strong> methods with <strong>Machine Learning</strong> to detect gravitational waves in noisy signal data.</p>
+                            <p>Extracted topological invariants from signal representations and trained supervised classification models to identify gravitational wave events.</p>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 6: SIMA Air Quality Analysis -->
+                    <article
+                        class="project-card hidden-project"
+                        tabindex="0"
+                        role="button"
+                        data-title="SIMA — Air Quality Analysis in Nuevo León"
+                        data-category="Data Analysis &amp; EDA"
+                        data-status=""
+                        data-icon="fa-solid fa-wind"
+                        data-stack="Python,Pandas,Statistics,Data Visualization,EDA"
+                    >
+                        <div class="project-stage">
+                            <span class="project-category">Data Analysis &amp; EDA</span>
+                            <i class="fa-solid fa-wind project-stage-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">SIMA Air Quality Analysis</h3>
+                            <p class="project-summary">Statistical analysis of air quality monitoring data in Nuevo León.</p>
+                            <div class="project-preview-tags">
+                                <span class="tech-chip tech-chip--subtle">Python</span>
+                                <span class="tech-chip tech-chip--subtle">Pandas</span>
+                                <span class="tech-chip tech-chip--subtle">Statistics</span>
+                                <span class="tech-chip tech-chip--subtle">+2</span>
+                            </div>
+                            <div class="project-footer">
+                                <span>View details</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </div>
+                        </div>
+                        <div class="project-details" hidden>
+                            <p>Applied data analysis project with <strong>SIMA</strong> (Sep 2023) examining environmental air quality trends across <strong>Nuevo León</strong>.</p>
+                            <p>Cleaned multi-station environmental datasets and performed statistical analysis and visualization to uncover pollutant behavior and temporal patterns.</p>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 7: Ternium NLP Classification (NDA) -->
+                    <article
+                        class="project-card hidden-project"
+                        tabindex="0"
+                        role="button"
+                        data-title="NLP Comment Classification (Ternium)"
+                        data-category="Applied NLP / ML"
+                        data-status="NDA"
+                        data-icon="fa-solid fa-comments"
+                        data-private="true"
+                        data-stack="Python,NLP,Scikit-Learn,Machine Learning,Text Classification"
+                    >
+                        <div class="project-stage">
+                            <span class="project-category">Applied NLP / ML</span>
+                            <span class="project-status">NDA</span>
+                            <i class="fa-solid fa-comments project-stage-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Ternium NLP Classifier</h3>
+                            <p class="project-summary">Natural Language Interpretation for comment classification with ML.</p>
+                            <div class="project-preview-tags">
+                                <span class="tech-chip tech-chip--subtle">Python</span>
+                                <span class="tech-chip tech-chip--subtle">NLP</span>
+                                <span class="tech-chip tech-chip--subtle">Scikit-Learn</span>
+                                <span class="tech-chip tech-chip--subtle">+2</span>
+                            </div>
+                            <div class="project-footer">
+                                <span>View details</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </div>
+                        </div>
+                        <div class="project-details" hidden>
+                            <p>Industry project developed for <strong>Ternium</strong> (Feb 2023) using <strong>Natural Language Processing (NLP)</strong> to interpret and classify text comments.</p>
+                            <p>Built text preprocessing pipelines and evaluated multiple <strong>Machine Learning</strong> classification models to categorize unstructured textual data accurately.</p>
                         </div>
                     </article>
 
@@ -589,7 +941,7 @@
 
                 <div class="section-more-wrap">
                     <button id="seeMoreProjectsBtn" type="button" class="btn btn--secondary">
-                        <span id="seeMoreProjectsLabel">See All Projects (8)</span>
+                        <span id="seeMoreProjectsLabel">See All Projects (12)</span>
                         <i id="seeMoreProjectsChevron" class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -627,6 +979,9 @@
                                 </a>
                             </div>
                             <div class="edu-institution">Tec de Monterrey</div>
+                            <div class="edu-meta">
+                                <span class="edu-meta-item"><strong>GPA:</strong> 93.83</span>
+                            </div>
 
                             <div class="edu-courses-panel">
                                 <div class="edu-course-row">
@@ -678,6 +1033,16 @@
                                         <span class="edu-chip edu-chip--cyan">Regression</span>
                                     </div>
                                 </div>
+
+                                <div class="edu-course-row">
+                                    <div class="edu-course-name">Data Visualization</div>
+                                    <div class="edu-chip-group">
+                                        <span class="edu-chip edu-chip--sky">Tableau</span>
+                                        <span class="edu-chip edu-chip--sky">Power BI</span>
+                                        <span class="edu-chip edu-chip--sky">Matplotlib</span>
+                                        <span class="edu-chip edu-chip--sky">Seaborn</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -697,9 +1062,41 @@
                                     Study Plan (SAMP) <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
-                            <div class="edu-institution">Tec de Monterrey</div>
+                            <div class="edu-institution">Tec de Monterrey &middot; Campus Monterrey</div>
+                            <div class="edu-meta">
+                                <span class="edu-meta-item edu-meta-item--accent">Concentration in Advanced Artificial Intelligence</span>
+                                <span class="edu-meta-item"><strong>GPA:</strong> 92.35</span>
+                                <span class="edu-meta-item"><strong>Professional ID:</strong> 15025327</span>
+                            </div>
 
                             <div class="edu-courses-panel">
+                                <div class="edu-course-row">
+                                    <div class="edu-course-name">Neural Network Design &amp; Deep Learning</div>
+                                    <div class="edu-chip-group">
+                                        <span class="edu-chip edu-chip--cyan">Deep Learning</span>
+                                        <span class="edu-chip edu-chip--cyan">Neural Networks</span>
+                                        <span class="edu-chip edu-chip--cyan">PyTorch</span>
+                                    </div>
+                                </div>
+
+                                <div class="edu-course-row">
+                                    <div class="edu-course-name">Geometry &amp; Topology for Data Science</div>
+                                    <div class="edu-chip-group">
+                                        <span class="edu-chip edu-chip--indigo">TDA</span>
+                                        <span class="edu-chip edu-chip--indigo">Topology</span>
+                                        <span class="edu-chip edu-chip--indigo">Applied Maths</span>
+                                    </div>
+                                </div>
+
+                                <div class="edu-course-row">
+                                    <div class="edu-course-name">Multivariate Methods in Data Science</div>
+                                    <div class="edu-chip-group">
+                                        <span class="edu-chip edu-chip--sky">Multivariate Stats</span>
+                                        <span class="edu-chip edu-chip--sky">R</span>
+                                        <span class="edu-chip edu-chip--sky">Python</span>
+                                    </div>
+                                </div>
+
                                 <div class="edu-course-row">
                                     <div class="edu-course-name">Core Foundations</div>
                                     <div class="edu-chip-group">
@@ -743,10 +1140,26 @@
                 <div id="continuingEdGrid" class="wire-grid">
 
                     <!-- =====================================================
-                         CERTIFICATIONS (2025)
+                         CERTIFICATIONS (2026 -> 2025)
                          ===================================================== -->
 
-                    <!-- CREDENTIAL 1: Ciencia de datos -->
+                    <!-- CREDENTIAL 1: IA y Aprendizaje Automático -->
+                    <article class="wire-cell" data-type="cert" data-skills="Machine Learning,Data Science">
+                        <div class="wire-meta">
+                            <span class="wire-year">2026</span>
+                            <span class="wire-type wire-type--cert">Certification</span>
+                        </div>
+                        <h3 class="wire-title">Certificado de Alta Especialidad: Inteligencia artificial y aprendizaje automático</h3>
+                        <div class="wire-issuer">Tecnológico de Monterrey</div>
+                        <p class="wire-desc">The participant applies the principal Machine Learning related techniques in real life problems.</p>
+                        <div class="wire-skills"></div>
+
+                        <div class="wire-footer wire-footer--end">
+                            <a href="https://www.credential.net/031468e9-cc11-45fc-adf7-621b13690e31#acc.EIir3RYH" target="_blank" rel="noopener noreferrer" class="wire-link">View Credential &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- CREDENTIAL 2: Ciencia de datos -->
                     <article class="wire-cell" data-type="cert" data-skills="Data Science,Python">
                         <div class="wire-meta">
                             <span class="wire-year">2025</span>
@@ -762,7 +1175,7 @@
                         </div>
                     </article>
 
-                    <!-- CREDENTIAL 2: Visualización de datos -->
+                    <!-- CREDENTIAL 3: Visualización de datos -->
                     <article class="wire-cell" data-type="cert" data-skills="Data Viz,Data Science">
                         <div class="wire-meta">
                             <span class="wire-year">2025</span>
@@ -775,22 +1188,6 @@
 
                         <div class="wire-footer wire-footer--end">
                             <a href="https://www.credential.net/7939ff86-ce90-4b25-a473-337e916a4311#acc.CtnFbmf7" target="_blank" rel="noopener noreferrer" class="wire-link">View Credential &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- CREDENTIAL 3: IA y Aprendizaje Automático -->
-                    <article class="wire-cell" data-type="cert" data-skills="Machine Learning,Data Science">
-                        <div class="wire-meta">
-                            <span class="wire-year">2025</span>
-                            <span class="wire-type wire-type--cert">Certification</span>
-                        </div>
-                        <h3 class="wire-title">Certificado de Alta Especialidad: Inteligencia artificial y aprendizaje automático</h3>
-                        <div class="wire-issuer">Tecnológico de Monterrey</div>
-                        <p class="wire-desc">The participant applies the principal Machine Learning related techniques in real life problems.</p>
-                        <div class="wire-skills"></div>
-
-                        <div class="wire-footer wire-footer--end">
-                            <a href="https://www.credential.net/031468e9-cc11-45fc-adf7-621b13690e31#acc.EIir3RYH" target="_blank" rel="noopener noreferrer" class="wire-link">View Credential &rarr;</a>
                         </div>
                     </article>
 
@@ -1242,7 +1639,23 @@
                         </div>
                     </article>
 
-                    <!-- CREDENTIAL 24: Python Data Structures -->
+                    <!-- CREDENTIAL 24: Power BI -->
+                    <article class="wire-cell" data-type="course" data-skills="Data Viz,Power BI">
+                        <div class="wire-meta">
+                            <span class="wire-year">2025</span>
+                            <span class="wire-type wire-type--course">Course</span>
+                        </div>
+                        <h3 class="wire-title">Power BI</h3>
+                        <div class="wire-issuer">Santander Open Academy</div>
+                        <p class="wire-desc">Business intelligence, data modeling, and interactive dashboard reporting using Microsoft Power BI.</p>
+                        <div class="wire-skills"></div>
+
+                        <div class="wire-footer wire-footer--end">
+                            <span class="wire-serial" title="Certificate Serial Number">ID: OA-2025-0209000802247</span>
+                        </div>
+                    </article>
+
+                    <!-- CREDENTIAL 25: Python Data Structures -->
                     <article class="wire-cell" data-type="course" data-skills="Python,Software Eng">
                         <div class="wire-meta">
                             <span class="wire-year">Nov 2020</span>
@@ -1301,6 +1714,10 @@
                     <p class="contact-desc">
                         Want to talk about a project, data pipeline, or role? Feel free to reach out directly.
                     </p>
+                    <p class="contact-location">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        Monterrey, Nuevo León
+                    </p>
 
                     <div class="contact-actions">
                         <a href="mailto:jagorantes10@gmail.com?subject=Contacto%20desde%20Portafolio" class="btn">
@@ -1319,6 +1736,7 @@
             <div class="footer-inner">
                 <ul class="footer-links">
                     <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#education">Education</a></li>
@@ -1381,6 +1799,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>

@@ -2,6 +2,39 @@
     'use strict';
 
     // =========================================================================
+    // 0. Hero Precision Dial Astrolabe Backdrop
+    // =========================================================================
+    const heroDialSvg = document.getElementById('heroDialSvg');
+    if (heroDialSvg) {
+        const ticks = [];
+        for (let i = 0; i < 48; i++) {
+            const deg = i * 7.5;
+            const isMajor = i % 4 === 0;
+            const rad = ((deg - 90) * Math.PI) / 180;
+            const rOuter = 385;
+            const rInner = isMajor ? 366 : 377;
+            const x1 = (720 + Math.cos(rad) * rInner).toFixed(1);
+            const y1 = (450 + Math.sin(rad) * rInner).toFixed(1);
+            const x2 = (720 + Math.cos(rad) * rOuter).toFixed(1);
+            const y2 = (450 + Math.sin(rad) * rOuter).toFixed(1);
+            ticks.push(
+                `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? '#e4b844' : '#74a8ca'}" stroke-width="${isMajor ? 1.6 : 0.9}" stroke-opacity="${isMajor ? 0.28 : 0.14}" />`
+            );
+        }
+
+        heroDialSvg.innerHTML = `
+            <g class="hero-dial-orbit">
+                <circle cx="720" cy="450" r="385" fill="none" stroke="#74a8ca" stroke-width="1.1" stroke-opacity="0.16" />
+                <circle cx="720" cy="450" r="320" fill="none" stroke="#e4b844" stroke-width="0.9" stroke-opacity="0.13" stroke-dasharray="5 14" />
+                <circle cx="720" cy="450" r="455" fill="none" stroke="#74a8ca" stroke-width="0.8" stroke-opacity="0.08" />
+                ${ticks.join('')}
+            </g>
+            <line x1="0" y1="450" x2="290" y2="450" stroke="#74a8ca" stroke-width="1" stroke-opacity="0.18" />
+            <line x1="1150" y1="450" x2="1440" y2="450" stroke="#74a8ca" stroke-width="1" stroke-opacity="0.18" />
+        `;
+    }
+
+    // =========================================================================
     // 1. Mobile Navigation Drawer & Active Nav Scrollspy
     // =========================================================================
     const menuToggleBtn = document.getElementById('menuToggleBtn');
@@ -22,7 +55,7 @@
     }
 
     const navItems = Array.from(document.querySelectorAll('.nav-item'));
-    const observedSections = ['about', 'experience', 'projects', 'education', 'continuined', 'contact']
+    const observedSections = ['about', 'skills', 'experience', 'projects', 'education', 'continuined', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
@@ -45,7 +78,148 @@
     }
 
     // =========================================================================
-    // 2. Projects Section — See All Toggle & Glassmorphic Geometric Modal
+    // 2. Skills & Languages — Open Ghost Field (Category + Sub-Focus + Level + Show More)
+    // =========================================================================
+    const skillsFilterBar = document.getElementById('skillsFilterBar');
+    const skillsFocusLegend = document.getElementById('skillsFocusLegend');
+    const skillsLevelLegend = document.getElementById('skillsLevelLegend');
+    const ghostChips = Array.from(document.querySelectorAll('#skillsGhostField .ghost-chip'));
+    const skillsEmptyEl = document.getElementById('skillsEmpty');
+    const resetSkillsFiltersBtn = document.getElementById('resetSkillsFiltersBtn');
+    const skillsMoreWrap = document.getElementById('skillsMoreWrap');
+    const seeMoreSkillsBtn = document.getElementById('seeMoreSkillsBtn');
+    const seeMoreSkillsLabel = document.getElementById('seeMoreSkillsLabel');
+
+    let activeSkillCat = 'all';
+    let activeSkillFocus = 'all';
+    let activeSkillLevel = 'all';
+    let showingAllSkills = false;
+
+    if (skillsFilterBar && ghostChips.length > 0) {
+        const skillTabs = Array.from(skillsFilterBar.querySelectorAll('[data-skill-filter]'));
+        const focusBtns = skillsFocusLegend
+            ? Array.from(skillsFocusLegend.querySelectorAll('[data-skill-focus-filter]'))
+            : [];
+        const levelBtns = skillsLevelLegend
+            ? Array.from(skillsLevelLegend.querySelectorAll('[data-skill-level-filter]'))
+            : [];
+
+        function updateSkillsUI(animate) {
+            const matching = ghostChips.filter((chip) => {
+                const matchCat = activeSkillCat === 'all' || chip.dataset.skillCat === activeSkillCat;
+                const matchFocus = activeSkillFocus === 'all' || chip.dataset.skillFocus === activeSkillFocus;
+                const matchLevel = activeSkillLevel === 'all' || chip.dataset.skillLevel === activeSkillLevel;
+                return matchCat && matchFocus && matchLevel;
+            });
+
+            const isUnfiltered =
+                activeSkillCat === 'all' &&
+                activeSkillFocus === 'all' &&
+                activeSkillLevel === 'all';
+
+            let visibleChips = matching;
+            if (isUnfiltered && !showingAllSkills) {
+                const featured = matching.filter((chip) => chip.dataset.featured === 'true');
+                if (featured.length > 0 && featured.length < matching.length) {
+                    visibleChips = featured;
+                }
+            }
+
+            const visibleSet = new Set(visibleChips);
+
+            skillTabs.forEach((tab) => {
+                const isActive = tab.dataset.skillFilter === activeSkillCat;
+                tab.classList.toggle('is-active', isActive);
+                tab.setAttribute('aria-selected', String(isActive));
+            });
+
+            focusBtns.forEach((btn) => {
+                const isActive = btn.dataset.skillFocusFilter === activeSkillFocus;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
+
+            levelBtns.forEach((btn) => {
+                const isActive = btn.dataset.skillLevelFilter === activeSkillLevel;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
+
+            ghostChips.forEach((chip) => {
+                const show = visibleSet.has(chip);
+                chip.classList.toggle('is-hidden', !show);
+                if (show && animate) {
+                    chip.classList.remove('is-revealing');
+                    void chip.offsetWidth;
+                    chip.classList.add('is-revealing');
+                }
+            });
+
+            if (skillsEmptyEl) {
+                skillsEmptyEl.hidden = matching.length > 0;
+            }
+
+            if (skillsMoreWrap && seeMoreSkillsBtn && seeMoreSkillsLabel) {
+                const featuredCount = matching.filter((c) => c.dataset.featured === 'true').length;
+                const canCollapse = isUnfiltered && featuredCount > 0 && featuredCount < matching.length;
+                if (canCollapse) {
+                    skillsMoreWrap.hidden = false;
+                    seeMoreSkillsBtn.classList.toggle('is-expanded', showingAllSkills);
+                    seeMoreSkillsLabel.textContent = showingAllSkills
+                        ? 'Show Fewer Skills'
+                        : 'Show More Skills';
+                } else {
+                    skillsMoreWrap.hidden = true;
+                }
+            }
+        }
+
+        skillTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                activeSkillCat = tab.dataset.skillFilter || 'all';
+                if (activeSkillCat === 'all') showingAllSkills = false;
+                updateSkillsUI(true);
+            });
+        });
+
+        focusBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.skillFocusFilter || 'all';
+                activeSkillFocus = activeSkillFocus === target ? 'all' : target;
+                updateSkillsUI(true);
+            });
+        });
+
+        levelBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.skillLevelFilter || 'all';
+                activeSkillLevel = activeSkillLevel === target ? 'all' : target;
+                updateSkillsUI(true);
+            });
+        });
+
+        if (seeMoreSkillsBtn) {
+            seeMoreSkillsBtn.addEventListener('click', () => {
+                showingAllSkills = !showingAllSkills;
+                updateSkillsUI(true);
+            });
+        }
+
+        if (resetSkillsFiltersBtn) {
+            resetSkillsFiltersBtn.addEventListener('click', () => {
+                activeSkillCat = 'all';
+                activeSkillFocus = 'all';
+                activeSkillLevel = 'all';
+                showingAllSkills = false;
+                updateSkillsUI(true);
+            });
+        }
+
+        updateSkillsUI(false);
+    }
+
+    // =========================================================================
+    // 3. Projects Section — See All Toggle & Glassmorphic Geometric Modal
     // =========================================================================
     const projectCards = Array.from(document.querySelectorAll('.project-card'));
     const hiddenProjects = projectCards.filter((card) => card.classList.contains('hidden-project'));
